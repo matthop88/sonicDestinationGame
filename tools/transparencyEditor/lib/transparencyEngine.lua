@@ -86,6 +86,8 @@ return {
     end,
 
     saveFile = function(self)
+        getFileSaver():hide()
+        getAreYouSureDialog():hide()
         local imageView = getImageView()
         local saveResult = FILE_UTIL:saveImageToCustomPath(imageView.imageData, self.imagePath)
         print("IMAGE PATH: " .. self.imagePath)
