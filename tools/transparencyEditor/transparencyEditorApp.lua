@@ -75,7 +75,10 @@ require("plugins/engine")
         y = 200,
         w = 300,
         h = 200,
+        caption    = "File Already Exists",
+        message    = "Overwrite Existing File?",
         accessorFn = "getAreYouSureDialog",
+        onOK       = function() getTransparencyEngine():saveFile() end,
     }}
 
 local ASCII_ART = [[
