@@ -29,20 +29,60 @@ return {
     create = function(self, params)
         
         return ({
+           
+            init = function(self, params)
+                self.x          = params.x          or 325
+                self.y          = params.y          or 200
+                self.w          = params.w          or 150
+                self.h          = params.h          or 200
+                self.okText     = params.okText     or "OK"
+                self.cancelText = params.cancelText or "Cancel"
+                self.onOK       = params.onOK       or function() print("OK Clicked")     end
+                self.onCancel   = params.onCancel   or function() print("Cancel Clicked") end
+                
+                self.dialog     = require("lib/gui/components/dialogs/dialog"):create {
+                    x          = self.x,
+                    y          = self.y,
+                    w          = self.w,
+                    h          = self.h,
+                    caption    = "Are You Sure?",
+                    okText     = self.okText,
+                    cancelText = self.cancelText,
+                    visible    = false,
+                    onOK       = self.onOK,
+                    onCancel   = self.onCancel,
+                }
 
-        	init = function(self, params)
-        		-- Operate on params
+                return self
+            end,
 
-        		return self
-        	end,
+            draw = function(self)
+                self.dialog:draw()
+            end,
 
-        	--draw                = function(self)         end,
-        	--update              = function(self, dt)     end,
-        	--handleKeypressed    = function(self, key)    end,
-        	--handleKeyreleased   = function(self, key)    end,
-        	--handleMousepressed  = function(self, mx, my) end,
-        	--handleMousereleased = function(self, mx, my) end,
+            handleKeypressed = function(self, key)
+                return self.dialog:handleKeypressed(key)
+            end,
 
+            handleMousepressed = function(self, mx, my)
+                return self.dialog:handleMousepressed(mx, my)
+            end,
+
+            handleMousereleased = function(self, mx, my)
+                return self.dialog:handleMousereleased(mx, my)
+            end,
+
+            update = function(self, dt)
+                self.dialog:update(dt)
+            end,
+
+            show = function(self)
+                self.dialog:show()
+            end,
+
+            hide = function(self)
+                self.dialog:hide()
+            end,
         }):init(params)
 
     end,
