@@ -70,6 +70,13 @@ require("plugins/engine")
         accessorFn = "getFileSaver",
         visible = false,
     } }
+    :add { "areYouSureDialog", {
+        x = 450,
+        y = 200,
+        w = 300,
+        h = 200,
+        accessorFn = "getAreYouSureDialog",
+    }}
 
 local ASCII_ART = [[
                                                                                                                     
