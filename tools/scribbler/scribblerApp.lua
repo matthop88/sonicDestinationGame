@@ -1,38 +1,28 @@
 --------------------------------------------------------------
---                         Scribbler                        --
---                        Version 0.2                       --
+--                          Scribbler                       --
+--                        Version 0.23                      --
 --                                                          --
 --                 Functional Specifications                --
---                         TOOL-0018                        --
+--                         TOOL-0038                        --
 --------------------------------------------------------------
 
 --[[
                        Short Description
                        -----------------
-For this feature, we want to add the following capabilities:
-1. Color selection -> white, red, green, blue, yellow, orange, purple, black
-2. Line thickness selection -> thickness of 1 through 9
-3. Introduction of rectangle tool
-4. Different tools have different cursors
-5. Rectangle tool can either have no fill or a color fill of choice. Line and fill color of rectangle can vary from one another.
-6. When user clicks on '?', Readout Plugin is used to show valid keys
-7. All changes can be properly serialized
-8. Can still read from version 0.1 files
+The Scribbler tool needs to be updated to support the following functionality:
+1. Use FileChooser Plugin for loading a scribble file
+2. Use FileSaver   Plugin for saving  a scribble file
+3. Can be loaded with an optional image in the background
+4. Polygons/multi-lines can be filled with a specified fill color
 
                            Features
                            --------
-- [X] Add capability to draw rectangles
-- [X] Different tools have different cursors
-- [X] Can cycle through colors via 'c' key
-- [X] Can fill backgrounds of rectangles via 'f' key
-- [X] Can change line thickness with 1-9
-- [X] Can serialize as version 0.2
-- [X] Can read version 0.2
-- [X] Can read version 0.1
-- [X] Implement '?' to trigger help readout
+- [ ] Implement FileChooser Plugin functionality
+- [ ] Implement FileSaver   Plugin functionality
+- [ ] Implement Background  Image  functionality
+- [ ] Implement Polygon     Fill   functionality
 
 --]]
-
 
 --------------------------------------------------------------
 --                          Plugins                         --
