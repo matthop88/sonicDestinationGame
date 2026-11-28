@@ -31,7 +31,7 @@ return {
                     w     = 100,
                     color = COLORS.MEDIUM_GREY,
                 }
-                self.components = params.components
+                self.components = params.components or {}
 
                 self.componentList = {}
                 for k, v in pairs(self.components) do
