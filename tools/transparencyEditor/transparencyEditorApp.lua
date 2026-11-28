@@ -60,6 +60,26 @@ require("plugins/engine")
         accessorFn     = "getFileChooser", 
         visible        = __PARAMS["inFile"] == nil,
     } }
+    :add { "fileSaver",   { 
+        x = 400,
+        y = 100,
+        w = 400,
+        h = 400, 
+        filePath   = FILE_PATH,
+        onSave     = getTransparencyEngine(),
+        accessorFn = "getFileSaver",
+        visible = false,
+    } }
+    :add { "areYouSureDialog", {
+        x = 450,
+        y = 200,
+        w = 300,
+        h = 200,
+        caption    = "File Already Exists",
+        message    = "Overwrite Existing File?",
+        accessorFn = "getAreYouSureDialog",
+        onOK       = function() getTransparencyEngine():saveFile() end,
+    }}
 
 local ASCII_ART = [[
                                                                                                                     
