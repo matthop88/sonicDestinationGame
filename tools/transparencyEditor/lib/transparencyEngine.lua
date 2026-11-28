@@ -80,7 +80,7 @@ return {
         local imageView = getImageView()
         local imagePath = "game/resources/images/spriteSheets/sonic1/" .. text
         if FILE_UTIL:fileExists(imagePath) then
-            love.window.showMessageBox("File Exists", "The file already exists. Do you wish to overwrite it?", "info", true )
+            getAreYouSureDialog():show()
         end
         local saveResult = FILE_UTIL:saveImageToCustomPath(imageView.imageData, imagePath)
         print("IMAGE PATH: " .. imagePath)
