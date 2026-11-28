@@ -77,15 +77,20 @@ return {
     end, 
 
     onSave = function(self, text)
-        local imageView = getImageView()
-        local imagePath = "game/resources/images/spriteSheets/sonic1/" .. text
-        if FILE_UTIL:fileExists(imagePath) then
+        self.imagePath = "game/resources/images/spriteSheets/sonic1/" .. text
+        if FILE_UTIL:fileExists(self.imagePath) then
             getAreYouSureDialog():show()
+        else
+            self:saveFile()
         end
-        local saveResult = FILE_UTIL:saveImageToCustomPath(imageView.imageData, imagePath)
-        print("IMAGE PATH: " .. imagePath)
+    end,
+
+    saveFile = function(self)
+        local imageView = getImageView()
+        local saveResult = FILE_UTIL:saveImageToCustomPath(imageView.imageData, self.imagePath)
+        print("IMAGE PATH: " .. self.imagePath)
         if saveResult then
-            getReadout():print("Saved to " .. imagePath, 32)
+            getReadout():print("Saved to " .. self.imagePath, 32)
         end
         self.fileChanged = false
         selectedColor = nil
