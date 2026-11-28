@@ -131,7 +131,6 @@ return {
 
             okButtonClicked = function(self)
                 self.onOK()
-                self.visible = false
             end,
 
             cancelButtonClicked = function(self)
