@@ -47,6 +47,19 @@ require("plugins/engine")
             end,
         }
     }}
+    :add { "fileChooser",   { 
+        x = 400,
+        y = 100,
+        w = 400,
+        h = 400, 
+        filePath       = "game/resources/images/spriteSheets/sonic1" ,
+        onFileSelected = function(file) 
+            print("File selected: " .. file) 
+            getFileChooser():hide()
+        end,
+        accessorFn     = "getFileChooser", 
+        visible        = __PARAMS["inFile"] == nil,
+    } }
 
 --[[
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠐⣶⣶⣶⣶⣶⣶⣶⣶⣦⣤⣤⣀⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
