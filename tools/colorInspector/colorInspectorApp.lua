@@ -92,7 +92,7 @@ require("plugins/engine")
         w = 400,
         h = 400, 
         filePath       = FILE_PATH,
-        onFileSelected = COLOR_INSPECTOR,
+        onFileSelected = function(file) COLOR_INSPECTOR:onFileSelected(file) end,
         accessorFn     = "getFileChooser", 
         visible        = __PARAMS["imageFile"] == nil,
     } }
