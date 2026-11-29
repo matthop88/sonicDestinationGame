@@ -56,7 +56,7 @@ require("plugins/engine")
         w = 400,
         h = 400, 
         filePath       = FILE_PATH,
-        onFileSelected = getTransparencyEngine(),
+        onFileSelected = function(file) getTransparencyEngine():onFileSelected(file) end,
         accessorFn     = "getFileChooser", 
         visible        = __PARAMS["inFile"] == nil,
     } }
