@@ -19,7 +19,7 @@ goes away.
 * w              - width  of dialog box       (default: 200)
 * h              - height of dialog box       (default: 400)
 * filePath       - path of directory where files can be found
-* onFileSelected - object to call back, with method onFileSelected()
+* onFileSelected - call back when file is selected. Takes argument "file".
 * visible        - whether dialog box is initially visible. Defaults to false.
 
 --]]
@@ -44,16 +44,16 @@ return {
             w = params.w or 200,
             h = params.h or 400,
 
-            onFileSelectedObj = params.onFileSelected,
+            onFileSelected = params.onFileSelected,
 
-            imageBuffer       = GRAFX.newCanvas(params.w or 200, params.h or 400),
+            imageBuffer    = GRAFX.newCanvas(params.w or 200, params.h or 400),
 
-            fileList          = nil,
-            visible           = params.visible,
+            fileList       = nil,
+            visible        = params.visible,
 
-            delay             = 10,
-            scale             = 1 / 64,
-            scaleDelta        = 16,
+            delay          = 10,
+            scale          = 1 / 64,
+            scaleDelta     = 16,
 
             draw  = function(self)
                 if self.visible and self.delay <= 0 then
@@ -138,7 +138,7 @@ return {
                     if mx > self.x and mx < self.x + self.w and my > self.y and my < self.y + self.h then
                         for _, listItem in ipairs(self.fileList) do
                             if listItem:handleMousepressed(mx - self.x, my - self.y) then
-                                self.onFileSelectedObj:onFileSelected(listItem.text)
+                                self.onFileSelected(listItem.text)
                             end
                         end
                     end
@@ -150,7 +150,7 @@ return {
             handleKeypressed = function(self, key)
                 if self.visible then
                     if key == "escape" then
-                        self.onFileSelectedObj:onFileSelected("")
+                        self.onFileSelected("")
                     end
                     return true
                 end
