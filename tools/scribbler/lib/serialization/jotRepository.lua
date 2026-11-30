@@ -1,4 +1,5 @@
 local STRING_UTIL  = require("game/util/stringUtil")
+local MOUSE        = love.mouse
 
 local DUMMY_FN   = function()
     -- do nothing
@@ -38,6 +39,7 @@ return ({
 	end,
 
 	getJot = function(self, jotName)
+		MOUSE.setVisible(false)
 		return self.jots[jotName]
 	end,
 }):init()
