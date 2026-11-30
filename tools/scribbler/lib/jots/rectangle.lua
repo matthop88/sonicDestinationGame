@@ -58,7 +58,6 @@ return {
     drawCursor    = function(self)
         local mx, my = MOUSE.getPosition()
 
-        MOUSE.setVisible(false)
         GRAFX.setColor(self.color)
 
         GRAFX.setLineWidth(self.thickness / 3)
