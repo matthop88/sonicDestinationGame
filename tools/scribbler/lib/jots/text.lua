@@ -1,6 +1,6 @@
 local GRAFX      = love.graphics
-local MOUSE      = love.mouse
 local KEYBOARD   = love.keyboard
+local MOUSE      = love.mouse
 
 local COLOR      = require("game/constants/colors")
 
@@ -54,7 +54,6 @@ return {
     drawCursor    = function(self)
         local mx, my = MOUSE.getPosition()
 
-        MOUSE.setVisible(false)
         GRAFX.setColor(self.color)
         GRAFX.setFont(FONT_CACHE:getFont(self.fontSize))
         GRAFX.printf(MESSAGES:get(), mx, my, 1000, "left")
