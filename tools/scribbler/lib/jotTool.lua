@@ -36,7 +36,12 @@ return {
 
         local previousJot = self.currentJot
 
-        if     key == "l"                    then self.currentJot = JOT_REPOSITORY:getJot("line")
+        if     key == "l"                    then 
+            if KEYBOARD.isDown("lshift", "rshift") then
+                getFileChooser():show()
+            else
+                self.currentJot = JOT_REPOSITORY:getJot("line")
+            end
         elseif key == "t"                    then self.currentJot = JOT_REPOSITORY:getJot("text")
         elseif key == "r"                    then self.currentJot = JOT_REPOSITORY:getJot("rectangle")
         elseif key == "c"                    then 
