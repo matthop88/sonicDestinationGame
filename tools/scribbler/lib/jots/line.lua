@@ -59,7 +59,6 @@ return {
     drawCursor    = function(self)
         local mx, my = MOUSE.getPosition()
 
-        MOUSE.setVisible(false)
         GRAFX.setColor(self.color)
 
         if not self.jot:isEmpty() then
