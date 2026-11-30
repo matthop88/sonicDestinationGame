@@ -30,7 +30,8 @@ The Scribbler tool needs to be updated to support the following functionality:
 
 require("plugins/engine")
     :add { "custom",        { 
-        object                 = requireRelative("lib/scribbler"),
+        object     = requireRelative("lib/scribbler"),
+        accessorFn = "getScribbler",          
     } }
     :add { "readout",       { fontSize   = 24, ySpeed = 600, silent = true, accessorFn = "getReadout", } }
     :add { "custom",        {
@@ -52,10 +53,12 @@ require("plugins/engine")
         y = 100,
         w = 400,
         h = 400, 
-        filePath       = "game/resources/images/spriteSheets/sonic1" ,
+        filePath       = "tools/scribbler/data",
+        extension      = "lua",
         onFileSelected = function(file) 
-            print("File selected: " .. file) 
             getFileChooser():hide()
+            love.mouse.setVisible(false)
+            getScribbler():readFromFile(file)
         end,
         accessorFn     = "getFileChooser", 
         visible        = __PARAMS["inFile"] == nil,
