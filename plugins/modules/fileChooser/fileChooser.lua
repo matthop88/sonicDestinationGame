@@ -19,6 +19,7 @@ goes away.
 * w              - width  of dialog box       (default: 200)
 * h              - height of dialog box       (default: 400)
 * filePath       - path of directory where files can be found
+* extension      - three character extension of file (defaults to .png)
 * onFileSelected - call back when file is selected. Takes argument "file".
 * visible        - whether dialog box is initially visible. Defaults to false.
 
@@ -36,7 +37,10 @@ return {
     create = function(self, params)
         
         local FILE_PATH = params.filePath
+        local EXTENSION = params.extension or "png"
         local FONT      = GRAFX.newFont(20)
+
+        MOUSE.setVisible(true)
             
         return {
             x = params.x or 300,
@@ -124,7 +128,7 @@ return {
             end,
 
             refreshFiles = function(self)
-                local files = DIRECTORY_UTIL:getFilesInDirectory(FILE_PATH, ".png")
+                local files = DIRECTORY_UTIL:getFilesInDirectory(FILE_PATH, "." .. EXTENSION)
                 self.fileList = {}
                 local y = 50
                 for _, filename in ipairs(files) do
@@ -159,6 +163,7 @@ return {
             show = function(self)
                 self.visible = true
                 self.scaleDelta = 16
+                MOUSE.setVisible(true)
             end,
 
             hide = function(self)
