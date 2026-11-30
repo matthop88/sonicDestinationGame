@@ -9,10 +9,14 @@ return {
                 self.prevX, self.prevY = MOUSE.getPosition()
 
                 if __PARAMS["inFile"] then
-                    ENGINE:readFromFile(__PARAMS["inFile"])
+                    self:readFromFile(__PARAMS["inFile"])
                 end
                 
                 return self
+            end,
+
+            readFromFile = function(self, filename)
+                ENGINE:readFromFile(filename)
             end,
 
             draw   = function(self)
