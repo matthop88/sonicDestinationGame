@@ -70,7 +70,6 @@ return {
     drawCursor    = function(self)
         local mx, my = MOUSE.getPosition()
 
-        MOUSE.setVisible(false)
         GRAFX.setColor(self.color)
 
         local offset = (self.thickness - 1) / 2
