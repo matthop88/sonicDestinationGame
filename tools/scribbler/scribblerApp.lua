@@ -17,7 +17,7 @@ The Scribbler tool needs to be updated to support the following functionality:
 
                            Features
                            --------
-- [ ] Implement FileChooser Plugin functionality
+- [X] Implement FileChooser Plugin functionality
 - [ ] Implement FileSaver   Plugin functionality
 - [ ] Implement Background  Image  functionality
 - [ ] Implement Polygon     Fill   functionality
