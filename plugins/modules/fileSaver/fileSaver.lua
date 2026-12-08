@@ -20,7 +20,9 @@ do the saving and the dialog goes away.
 * w              - width  of dialog box       (default: 200)
 * h              - height of dialog box       (default: 400)
 * filePath       - path of directory where files will be saved
-* onFileSelected - object to call back, with method onFileSelected()
+* extension      - three-letter extension     (default: txt)
+* onSave         - callback when "Save" button is pressed. Takes filename as argument.
+* onCancel       - callback when "Cancel" button is pressed. Takes no arguments.
 * visible        - whether dialog box is initially visible. Defaults to false.
 
 --]]
@@ -47,7 +49,7 @@ return {
                 self.h       = params.h       or 400
                 self.visible = params.visible
                 self.path    = params.filePath
-
+                
                 self.FONT    = GRAFX.newFont(20)
                 self.dialog = require("lib/gui/components/dialogs/dialog"):create {
                     x        = self.x,
@@ -57,7 +59,7 @@ return {
                     caption  = "Save Edited File",
                     okText   = "Save",
                     visible  = params.visible,
-                    onOK     = function() params.onSave:onSave(self.textField.fullText) end,
+                    onOK     = function() params.onSave(self.textField.fullText) end,
                     onCancel = function() print("Cancel Clicked") end,
                     components = {
                         textField = require("lib/gui/components/text/textField"):create {
