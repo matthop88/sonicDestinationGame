@@ -19,6 +19,13 @@ return {
                 ENGINE:readFromFile(filename)
             end,
 
+            onSave = function(self, filename)
+                getFileSaver():hide()
+                MOUSE.setVisible(false)
+                local scribblePath = "tools/scribbler/data/" .. filename
+                print("Save Path: " .. scribblePath)
+            end,
+
             draw   = function(self)
                 ENGINE:draw()
             end,
