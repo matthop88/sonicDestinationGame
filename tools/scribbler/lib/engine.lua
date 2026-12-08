@@ -1,4 +1,5 @@
 local KEYBOARD     = love.keyboard
+local MOUSE        = love.mouse
 
 local JOT_TOOL     = requireRelative("lib/jotTool")
 local DATA_READER  = requireRelative("lib/serialization/dataReader")
@@ -88,7 +89,7 @@ local ENGINE = {
 
     performSave   = function(self)
         if KEYBOARD.isDown("lalt", "ralt") then self:captureScreenshot()
-        else                                    self:saveScribbling()    end
+        else                                    self:bringUpSaveDialog() end
         self.saving = false
     end,
 
@@ -98,13 +99,19 @@ local ENGINE = {
         print("Captured image saved to " .. love.filesystem.getSaveDirectory() .. "/" .. filename)
     end,
 
+    bringUpSaveDialog = function(self)
+        getFileSaver():setText("myScribble")
+        MOUSE.setVisible(true)
+        getFileSaver():show()
+    end,
+
     saveScribbling = function(self)
         local serializedData = DATA_WRITER:serialize(self:getSerializable())
         local filename = __PARAMS["outFile"]
         local success, message = serializedData:writeToFile("tools/scribbler/data", filename)
         print(message)
     end,
- 
+
 }
 
 addToHistoryCallback = function(jot)
