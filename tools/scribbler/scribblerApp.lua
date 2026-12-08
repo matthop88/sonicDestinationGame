@@ -22,6 +22,16 @@ The Scribbler tool needs to be updated to support the following functionality:
 - [ ] Implement Background  Image  functionality
 - [ ] Implement Polygon     Fill   functionality
 
+                            Fixes
+                            -----
+- [ ] Fix interface for File Saver:onSave()
+- [ ] Make extension for File Saver customizable
+- [ ] Roll in override protection to plugin
+- [ ] Allow local write on serialization (dual implementation?)
+- [ ] Hide cursor on cancel
+- [ ] Hook up perform save
+- [ ] Can choose a new file from File Chooser
+
 --]]
 
 --------------------------------------------------------------
