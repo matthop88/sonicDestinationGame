@@ -63,6 +63,16 @@ require("plugins/engine")
         accessorFn     = "getFileChooser", 
         visible        = __PARAMS["inFile"] == nil,
     } }
+    :add { "fileSaver",   { 
+        x = 400,
+        y = 100,
+        w = 400,
+        h = 400, 
+        filePath   = "tools/scribbler/data",
+        onSave     = getScribbler(),
+        accessorFn = "getFileSaver",
+        visible = false,
+    } }
 
 --[[
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠐⣶⣶⣶⣶⣶⣶⣶⣶⣦⣤⣤⣀⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
