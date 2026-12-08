@@ -79,7 +79,7 @@ require("plugins/engine")
         w = 400,
         h = 400, 
         filePath   = "tools/scribbler/data",
-        onSave     = getScribbler(),
+        onSave     = function(file) getScribbler():onSave(file) end,
         accessorFn = "getFileSaver",
         visible = false,
     } }
