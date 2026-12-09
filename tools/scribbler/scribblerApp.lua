@@ -24,7 +24,7 @@ The Scribbler tool needs to be updated to support the following functionality:
 
                             Fixes
                             -----
-- [ ] Fix interface for File Saver:onSave()
+- [X] Fix interface for File Saver:onSave()
 - [ ] Make extension for File Saver customizable
 - [ ] Roll in override protection to plugin
 - [ ] Allow local write on serialization (dual implementation?)
