@@ -4,6 +4,7 @@ local MOUSE        = love.mouse
 local JOT_TOOL     = requireRelative("lib/jotTool")
 local DATA_READER  = requireRelative("lib/serialization/dataReader")
 local DATA_WRITER  = require("lib/serialization/dataSerializer")
+local FILE_UTIL    = require("lib/util/fileUtil")
 
 local addToHistoryCallback
 
@@ -100,7 +101,8 @@ local ENGINE = {
     end,
 
     bringUpSaveDialog = function(self)
-        getFileSaver():setText("myScribble")
+        local safeFilename = FILE_UTIL:getSafeDestinationFilename("tools/scribbler/data/sampleScribble", "lua")
+        getFileSaver():setText(safeFilename)
         MOUSE.setVisible(true)
         getFileSaver():show()
     end,
