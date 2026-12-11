@@ -20,7 +20,7 @@ do the saving and the dialog goes away.
 * w              - width  of dialog box       (default: 200)
 * h              - height of dialog box       (default: 400)
 * filePath       - path of directory where files will be saved
-* extension      - three-letter extension     (default: txt)
+* extension      - three-letter extension     (default: png)
 * onSave         - callback when "Save" button is pressed. Takes filename as argument.
 * onCancel       - callback when "Cancel" button is pressed. Takes no arguments.
 * visible        - whether dialog box is initially visible. Defaults to false.
@@ -43,12 +43,13 @@ return {
             end,
 
         	init = function(self, params)
-        		self.x       = params.x       or 300
-                self.y       = params.y       or 100
-                self.w       = params.w       or 200
-                self.h       = params.h       or 400
+        		self.x       = params.x         or 300
+                self.y       = params.y         or 100
+                self.w       = params.w         or 200
+                self.h       = params.h         or 400
                 self.visible = params.visible
                 self.path    = params.filePath
+                self.ext     = params.extension or "png"
                 
                 self.FONT    = GRAFX.newFont(20)
                 self.dialog = require("lib/gui/components/dialogs/dialog"):create {
@@ -64,7 +65,7 @@ return {
                     components = {
                         textField = require("lib/gui/components/text/textField"):create {
                             text = "sonic1Transparent",
-                            ext  = "png",
+                            ext  = self.ext,
                             x    = self.x + 106,
                             y    = self.y +  45,
                             w    = self.w - 120,
