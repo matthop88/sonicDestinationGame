@@ -25,7 +25,7 @@ The Scribbler tool needs to be updated to support the following functionality:
                             Fixes
                             -----
 - [X] Fix interface for File Saver:onSave()
-- [ ] Make extension for File Saver customizable
+- [X] Make extension for File Saver customizable
 - [ ] Roll in override protection to plugin
 - [ ] Allow local write on serialization (dual implementation?)
 - [ ] Hide cursor on cancel
@@ -79,6 +79,7 @@ require("plugins/engine")
         w = 400,
         h = 400, 
         filePath   = "tools/scribbler/data",
+        extension  = "lua",
         onSave     = function(file) getScribbler():onSave(file) end,
         accessorFn = "getFileSaver",
         visible = false,
