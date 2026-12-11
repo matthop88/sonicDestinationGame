@@ -7,7 +7,7 @@
 --[[
                        Short Description
                        -----------------
-The File Chooser Plugin displays a dialog on the screen
+The File Saver Plugin displays a dialog on the screen
 where a filename can be typed in and saved to a specific place
 on disk.
 When the file is selected, a callback is called to actually
@@ -117,7 +117,7 @@ return {
             end,
 
             show = function(self)
-                self.listPanel:setList(DIRECTORY_UTIL:getFilesInDirectory(self.path, ".png"))
+                self.listPanel:setList(DIRECTORY_UTIL:getFilesInDirectory(self.path, "." .. self.ext))
                 self.dialog:show()
             end,
 
