@@ -33,6 +33,7 @@ local GRAFX          = love.graphics
 local MOUSE          = love.mouse
 
 local COLORS         = require("game/constants/colors")
+local STRING_UTIL    = require("game/util/stringUtil")
 
 return {
     create = function(self, params)
@@ -125,7 +126,11 @@ return {
             end,
 
             setText = function(self, text)
-                self.textField:setText(text)
+                local trimmedText = STRING_UTIL:splitTail(text, "/")
+                if STRING_UTIL:endsWith(text, "." .. self.ext) then
+                    trimmedText = STRING_UTIL:dropSuffix(trimmedText, 4)
+                end
+                self.textField:setText(trimmedText)
             end,
         	
         }):init(params)
